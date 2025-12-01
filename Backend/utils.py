@@ -1,3 +1,28 @@
+# import subprocess
+# import os
+# import uuid
+
+# def download_audio(youtube_url):
+#     temp_folder = "temp"
+#     os.makedirs(temp_folder, exist_ok=True)
+#     filename = f"{uuid.uuid4()}.m4a"
+#     filepath = os.path.join(temp_folder, filename)
+
+#     command = [
+#         "yt-dlp",
+#         ##Ensures a single video summary insteadr of whole video
+#         "--no-playlist", 
+#         "-f", "140",
+#         "-o", filepath,
+#         youtube_url
+#     ]
+
+#     try:
+#         subprocess.run(command, check=True)
+#         return filepath
+#     except subprocess.CalledProcessError:
+#         return None
+
 import subprocess
 import os
 import uuid
@@ -5,14 +30,15 @@ import uuid
 def download_audio(youtube_url):
     temp_folder = "temp"
     os.makedirs(temp_folder, exist_ok=True)
+
     filename = f"{uuid.uuid4()}.m4a"
     filepath = os.path.join(temp_folder, filename)
 
     command = [
         "yt-dlp",
-        ##Ensures a single video summary insteadr of whole video
-        "--no-playlist", 
-        "-f", "140",
+        "--no-playlist",
+        "-f", "bestaudio",
+        "--extractor-args", "youtube:player_client=webcreator", 
         "-o", filepath,
         youtube_url
     ]
@@ -20,5 +46,6 @@ def download_audio(youtube_url):
     try:
         subprocess.run(command, check=True)
         return filepath
-    except subprocess.CalledProcessError:
+    except subprocess.CalledProcessError as e:
+        print("Download error:", e)
         return None
